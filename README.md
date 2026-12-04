@@ -1,20 +1,25 @@
 # sequeless.github.io
 
-Source for [sequeless.org](https://sequeless.org), built with Jekyll and served by GitHub Pages
-from the `main` branch.
+This repository holds the Jekyll site for [sequeless.org](https://sequeless.org), the home of Sequeless on the web. GitHub Pages builds the site and serves it.
 
-## Local preview
+## Status
+
+GitHub Pages serves the `main` branch at [sequeless.org](https://sequeless.org). The site has no versioned releases. Each push to `main` rebuilds the live site.
+
+## Build and test
+
+Prerequisites: Ruby 3 or later and Bundler. Run `bundle install` once to fetch the gems.
 
 ```sh
-bundle install
+bundle exec jekyll build
 bundle exec jekyll serve
 ```
 
-Then open http://localhost:4000.
+`jekyll build` writes the site to `_site/` and fails on errors. `jekyll serve` starts a local preview. Open http://localhost:4000 in a browser while it runs.
 
 ## Custom domain
 
-The `CNAME` file sets the custom domain to `sequeless.org`. DNS uses root (`@`) records only:
+The [`CNAME`](CNAME) file sets the custom domain to `sequeless.org`. DNS uses root (`@`) records only:
 
 | Host | Type | Value |
 |------|------|-------|
