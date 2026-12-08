@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- PROTOTYPE, throwaway. Three variants of the sequeless.org home page in sequeless-prototype's theme.
+     Switch with ?variant=A|B|C (or arrow keys) and ?theme=amber|iris|paper|mint|rose. Open this file in a browser. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequeless (prototype)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--brand-700:#7a4700;--brand-600:#9a5a00;--brand-200:#f6cf85;--brand-100:#fdeccb;--brand-50:#fef7e8;--mark:#f2a93b;--mark-ink:#14162b;--mark-dot:#fff;
+--accent-700:#0b7d68;--accent-100:#d3f3ec;--ink-900:#14162b;--ink-700:#3a3d57;--ink-500:#6b6e85;--ink-300:#b9b7b0;--line:#e2d9c6;
+--paper-0:#fff;--paper-50:#fcfaf5;--paper-100:#f6f1e6;--paper-200:#eee7d8;--code-bg:#14162b;--code-fg:#b8f2e6;
+--brand-font:'Space Grotesk',Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper-50);color:var(--ink-900);font:14px/1.55 Inter,system-ui,sans-serif;font-variant-ligatures:none;padding-bottom:80px}
+h1,h2,h3{font-family:var(--brand-font);letter-spacing:-.01em;line-height:1.2;margin:0}
+a{color:var(--brand-700)}
+p{margin:0}
+.brand{display:flex;align-items:center;gap:8px;font:700 21px/1 var(--brand-font);letter-spacing:-.03em;color:var(--ink-900);text-decoration:none}
+.brand svg{width:28px;height:28px}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:1px solid var(--ink-300);border-radius:6px;background:var(--paper-0);color:var(--ink-900);font-weight:600;font-size:13px;text-decoration:none}
+.btn:hover{border-color:var(--brand-600);background:var(--brand-50)}
+.btn.primary{background:var(--brand-600);border-color:var(--brand-600);color:#fff}
+.card{display:block;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--paper-0);color:inherit;text-decoration:none;min-width:0}
+a.card:hover{border-color:var(--brand-600)}
+.badge{display:inline-block;padding:0 8px;border-radius:999px;background:var(--paper-200);color:var(--ink-700);font:600 11px/18px Inter,sans-serif}
+.badge.brand-b{background:var(--brand-100);color:var(--brand-700)}.badge.accent{background:var(--accent-100);color:var(--accent-700)}
+.label{font:600 11px/1.5 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-500)}
+.muted{color:var(--ink-500);font-size:13px}
+pre{margin:0;padding:16px;border-radius:10px;background:var(--code-bg);color:var(--code-fg);font:12.5px/1.65 var(--mono);overflow-x:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header.top nav{display:flex;gap:20px}header.top nav a{color:var(--ink-700);text-decoration:none;font-weight:500}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.grid h3{font-size:15px;margin:8px 0 4px}
+/* A */
+.a-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:64px 0}
+.a-hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:16px}.a-hero p{font-size:17px;color:var(--ink-700);margin-bottom:24px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.a-hero svg{width:100%;max-width:340px;justify-self:center}
+.a-sec{padding:24px 0}.a-sec h2{font-size:22px;margin-bottom:12px}
+/* B */
+.b{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.b aside{background:var(--paper-100);border-right:1px solid var(--line);padding:16px 12px}
+.b aside a:not(.brand){display:block;padding:8px 12px;border-radius:10px;color:var(--ink-700);text-decoration:none}
+.b aside a.on{background:var(--brand-100);color:var(--brand-700);font-weight:600}
+.b aside .brand{padding:0 8px 16px}
+.b main{padding:24px 32px;max-width:1000px}.b h1{font-size:30px;margin-bottom:4px}
+.table{border:1px solid var(--line);border-radius:10px;background:var(--paper-0);overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-100);padding-top:8px;padding-bottom:8px}tr:last-child td{border:0}tbody tr:hover{background:var(--brand-50)}
+.pills{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.pill{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper-0);font:500 13px Inter,sans-serif;color:var(--ink-900);cursor:pointer}
+.pill.on{border-color:var(--brand-600);background:var(--brand-100);color:var(--brand-700);font-weight:600}
+/* C */
+.c-head{text-align:center;padding:56px 20px 32px}.c-head h1{font-size:clamp(30px,4.5vw,44px);margin-bottom:12px}
+.c-step{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line)}
+.c-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mark);color:var(--mark-ink);font:700 17px var(--brand-font)}
+.c-step h2{font-size:22px;margin-bottom:8px}.c-step .actions{margin-top:12px}
+.c-step .actions a{text-decoration:none}
+@media(max-width:800px){.a-hero,.b,.c-step{grid-template-columns:minmax(0,1fr)}.b aside{border-right:0}.b main{padding:20px}header.top nav{display:none}}
+#sw{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 6px 24px #0006;white-space:nowrap;font:600 12px Inter,sans-serif;z-index:9}
+#sw button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer}#sw select{background:#222;color:#fff;border:0;border-radius:6px;padding:3px}
+.d-top nav{display:flex!important;gap:16px;white-space:nowrap}.d-top nav a.on{color:var(--brand-700);font-weight:600}
+.d-mod{padding-top:32px}.d-mod h1{font-size:30px}
+@media(max-width:600px){.d-top .brand span{display:none}.d-mod thead{display:none}.d-mod tr{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}.d-mod td{display:block;border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sw"><button id="prev" aria-label="Previous variant">←</button><span id="name"></span><button id="next" aria-label="Next variant">→</button><select id="theme" aria-label="Theme"></select></div>
+<script>
+const MARK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" style="fill:var(--mark)"/><path d="M17 7.5H10.5a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6H7" fill="none" style="stroke:var(--mark-ink)" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="7.5" r="2.1" style="fill:var(--mark-ink)"/><circle cx="12" cy="13.5" r="2.1" style="fill:var(--mark-dot)"/><circle cx="7" cy="19.5" r="2.1" style="fill:var(--mark-ink)"/></svg>';
+const brand=`<a class="brand" href="#">${MARK}<span>sequeless</span></a>`;
+const GH='https://github.com/sequeless';
+const REPOS=[
+['kernel','Foundation','Identity and value types shared by every module.'],
+['ontology','Foundation','The domain ontology model: OWL and SHACL contracts.'],
+['expression','Foundation','Sandboxed expressions for guards, values and templates.'],
+['filter','Read','A text query language that parses to a filter tree.'],
+['query','Read','Browse, Read and index preparation.'],
+['knowledge','Read','Read-only deduction over Sequeless data.'],
+['store','Write','Object state, outbox, validation and the Postgres adapter.'],
+['automation','Write','Triggers, timers and the actions a transition runs.'],
+['build','Tooling','Parent POM, BOM, workflows and Renovate preset.'],
+['template','Tooling','The starting point for a new Sequeless repo.'],
+['prototype','Application','The REST API and UI that put the modules together.']];
+const badge=g=>`<span class="badge ${g==='Write'?'accent':g==='Read'?'brand-b':''}">${g}</span>`;
+const cards=()=>`<div class="grid">${REPOS.map(([n,g,d])=>`<a class="card" href="${GH}/sequeless-${n}">${badge(g)}<h3>sequeless-${n}</h3><p class="muted">${d}</p></a>`).join('')}</div>`;
+const TAG='Define your business objects once, in an ontology. Sequeless keeps their state, answers queries over it, and reacts to what changes.';
+const topbar=`<header class="top"><div class="wrap">${brand}<nav><a href="#modules">Modules</a><a href="${GH}">GitHub</a></nav></div></header>`;
+const node=(x,y,t,f)=>`<circle cx="${x}" cy="${y}" r="30" style="fill:var(${f});stroke:var(--ink-900)" stroke-width="3"/><text x="${x}" y="${y+50}" text-anchor="middle" style="fill:var(--ink-500);font:500 13px var(--mono)">${t}</text>`;
+
+const VARIANTS={
+A:['Landing page',()=>`${topbar}<div class="wrap">
+<section class="a-hero"><div><h1>Business objects, defined by an ontology</h1><p>${TAG}</p>
+<div class="actions"><a class="btn primary" href="${GH}/sequeless-prototype">Run the prototype</a><a class="btn" href="#modules">See the modules</a></div></div>
+<svg viewBox="0 0 300 340" role="img" aria-label="A triple: subject, predicate, object"><path d="M240 50H110a60 60 0 0 0 0 120h60a60 60 0 0 1 0 120H60" fill="none" style="stroke:var(--mark)" stroke-width="14" stroke-linecap="round"/>${node(240,50,'subject','--mark')}${node(140,170,'predicate','--paper-0')}${node(60,290,'object','--mark')}</svg></section>
+<section class="a-sec grid">${[['Describe','Types, properties, relationships and rules live in OWL and SHACL.'],['Use','One generic REST API serves Browse, Read, Edit, Add and Delete for every type.'],['React','Automation turns data and events into commands and side effects.']].map(([h,p])=>`<div class="card"><h3>${h}</h3><p class="muted">${p}</p></div>`).join('')}</section>
+<section class="a-sec" id="modules"><h2>Modules</h2>${cards()}</section></div>`],
+
+B:['App shell',f=>`<div class="b"><aside>${brand}<a class="on" href="#">Modules</a><a href="${GH}/sequeless-prototype#documentation">Documentation</a><a href="${GH}/sequeless-prototype/blob/main/GLOSSARY.md">Glossary</a><a href="${GH}">GitHub</a></aside>
+<main><h1>Modules</h1><p class="muted">${TAG}</p>
+<div class="pills">${['All',...new Set(REPOS.map(r=>r[1]))].map(g=>`<button class="pill ${g===f?'on':''}" data-f="${g}">${g}</button>`).join('')}</div>
+<div class="table"><table><thead><tr><th class="label">Repository</th><th class="label">Area</th><th class="label">What it does</th></tr></thead><tbody>
+${REPOS.filter(r=>f==='All'||r[1]===f).map(([n,g,d])=>`<tr><td><a href="${GH}/sequeless-${n}"><b>sequeless-${n}</b></a></td><td>${badge(g)}</td><td>${d}</td></tr>`).join('')}</tbody></table></div></main></div>`],
+
+C:['How it works',()=>`${topbar}<div class="wrap"><section class="c-head"><h1>From ontology to running system</h1><p class="muted">${TAG}</p></section>
+${[
+['Describe your objects','Write the types and their rules. This is the only place they are defined.',`ex:Order a owl:Class .
+
+ex:OrderShape a sh:NodeShape ;
+  sh:targetClass ex:Order ;
+  sh:property [
+    sh:path ex:total ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1
+  ] .`,['ontology','kernel']],
+['Browse them','Filter in a readable query language. Every type works the same way.',`status is 'shipped'
+  and lineItems.qty > 5
+
+status is in ['open', 'pending']
+  and (region is 'us' or region is 'eu')`,['filter','query','knowledge']],
+['Change and react','Commands are validated and stored. Guards and automation run on what changed.',`# a guard on a state transition
+self.owner == principal`,['store','automation','expression']]
+].map(([h,p,code,m],i)=>`<section class="c-step"><div class="c-num">${i+1}</div><div><h2>${h}</h2><p>${p}</p><div class="actions">${m.map(n=>`<a class="badge brand-b" href="${GH}/sequeless-${n}">sequeless-${n}</a>`).join('')}</div></div><pre>${code}</pre></section>`).join('')}
+<section class="c-step" id="modules"><div></div><div><h2>Try it</h2><p>The prototype application puts the modules together.</p><div class="actions"><a class="btn primary" href="${GH}/sequeless-prototype">Run the prototype</a><a class="btn" href="${GH}">All repositories</a></div></div></section></div>`]};
+
+
+// D: A, C and B as three pages of one site.
+const PAGES={home:'Home',how:'How it works',modules:'Modules'};
+let page=new URLSearchParams(location.search).get('page'); if(!(page in PAGES))page='home';
+const link=(k,text,cls='')=>`<a class="${cls}" href="?variant=D&theme=${t}&page=${k}">${text}</a>`;
+VARIANTS.D=['Combined',f=>{
+  const head=`<header class="top d-top"><div class="wrap">${link('home',MARK+'<span>sequeless</span>','brand')}<nav>${link('how','How it works',page==='how'?'on':'')}${link('modules','Modules',page==='modules'?'on':'')}<a href="${GH}">GitHub</a></nav></div></header>`;
+  const el=document.createElement('div');
+  if(page==='how'){el.innerHTML=VARIANTS.C[1](f);el.querySelector('header').remove();return head+el.innerHTML}
+  if(page==='modules'){el.innerHTML=VARIANTS.B[1](f);return head+`<div class="wrap d-mod">${el.querySelector('main').innerHTML}</div>`}
+  el.innerHTML=VARIANTS.A[1](f);
+  return head+`<div class="wrap">${el.querySelector('.a-hero').outerHTML.replace('href="#modules">See the modules',`href="?variant=D&theme=${t}&page=how">How it works`)}<section class="a-sec grid">${[
+    ['how','New to Sequeless?','See how an ontology becomes a running system.'],
+    ['modules','Looking for a module?','Find the repository for the part you need.']].map(([k,h,d])=>link(k,`<h3>${h}</h3><p class="muted">${d}</p>`,'card')).join('')}<a class="card" href="${GH}/sequeless-prototype"><h3>Want to run it?</h3><p class="muted">Start the prototype application.</p></a></section></div>`;
+}];
+
+const IRIS={'brand-700':'#3a2fb8','brand-600':'#4b3fd6','brand-200':'#cfcbf7','brand-100':'#e9e7fc','brand-50':'#f4f3fe','mark':'#4b3fd6','mark-ink':'#fff','mark-dot':'#b8f2e6','paper-50':'#fbfaf7','paper-100':'#f4f2ec','paper-200':'#ebe8e0','line':'#dedad1'};
+const THEMES={amber:{},iris:IRIS,
+paper:{...IRIS,'brand-700':'#14162b','brand-600':'#2b2e45','brand-200':'#cfccc3','brand-100':'#ebe8e0','brand-50':'#f4f2ec','mark':'#14162b','mark-ink':'#fbfaf7','mark-dot':'#f2a93b'},
+mint:{...IRIS,'brand-700':'#075a4b','brand-600':'#0a6f5d','brand-200':'#a5e3d6','brand-100':'#d3f3ec','brand-50':'#edfaf7','mark':'#0a6f5d','mark-dot':'#f2a93b','accent-700':'#3a2fb8','accent-100':'#e9e7fc'},
+rose:{...IRIS,'brand-700':'#8a174d','brand-600':'#a81e5f','brand-200':'#f3b8d2','brand-100':'#fbe0ec','brand-50':'#fdf2f7','mark':'#a81e5f','mark-dot':'#ffc9dd'}};
+
+const q=new URLSearchParams(location.search),keys=Object.keys(VARIANTS),$=id=>document.getElementById(id);
+let v=keys.includes(q.get('variant'))?q.get('variant'):'D',t=q.get('theme') in THEMES?q.get('theme'):'amber',f='All';
+$('theme').innerHTML=Object.keys(THEMES).map(k=>`<option>${k}</option>`).join('');
+function render(){
+  document.documentElement.style.cssText=Object.entries(THEMES[t]).map(([k,c])=>`--${k}:${c}`).join(';');
+  $('app').innerHTML=VARIANTS[v][1](f);$('name').textContent=`${v} (${VARIANTS[v][0]})`;$('theme').value=t;
+  history.replaceState(null,'',`?variant=${v}&theme=${t}`+(v==='D'?`&page=${page}`:''));
+}
+const go=d=>{v=keys[(keys.indexOf(v)+d+keys.length)%keys.length];render();scrollTo(0,0)};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('theme').onchange=e=>{t=e.target.value;render()};
+$('app').onclick=e=>{if(e.target.dataset.f){f=e.target.dataset.f;render()}};
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+if(location.hostname==='sequeless.org')$('sw').remove();
+render();
+</script>
+</body>
+</html>
