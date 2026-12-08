@@ -1,9 +1,9 @@
 title: Sequeless
-description: The home of Sequeless on the web.
+description: "Define your business objects once, in an ontology. Sequeless keeps their state, answers queries over it, and reacts to what changes."
 url: "https://sequeless.org"
 baseurl: ""
 
-theme: minima
+github_org: "https://github.com/sequeless"
 
 plugins:
   - jekyll-feed

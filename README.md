@@ -2,6 +2,8 @@
 
 This repository holds the Jekyll site for [sequeless.org](https://sequeless.org), the home of Sequeless on the web. GitHub Pages builds the site and serves it.
 
+The pages share the layouts in [`_layouts/`](_layouts) and one stylesheet, [`assets/css/sequeless.css`](assets/css/sequeless.css). The Modules page lists the repositories in [`_data/modules.yml`](_data/modules.yml).
+
 ## Status
 
 GitHub Pages serves the `main` branch at [sequeless.org](https://sequeless.org). The site has no versioned releases. Each push to `main` rebuilds the live site.
