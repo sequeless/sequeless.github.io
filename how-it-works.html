@@ -1,0 +1,25 @@
+---
+layout: default
+title: How it works
+permalink: /how-it-works/
+---
+<div class="wrap">
+<section class="c-head"><h1>From ontology to running system</h1><p class="muted">{{ site.description }}</p></section>
+<section class="c-step"><div class="c-num">1</div><div><h2>Describe your objects</h2><p>Write the types and their rules. This is the only place they are defined.</p><div class="actions"><a class="badge brand-b" href="{{ site.github_org }}/sequeless-ontology">sequeless-ontology</a><a class="badge brand-b" href="{{ site.github_org }}/sequeless-kernel">sequeless-kernel</a></div></div><pre>ex:Order a owl:Class .
+
+ex:OrderShape a sh:NodeShape ;
+  sh:targetClass ex:Order ;
+  sh:property [
+    sh:path ex:total ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1
+  ] .</pre></section>
+<section class="c-step"><div class="c-num">2</div><div><h2>Browse them</h2><p>Filter in a readable query language. Every type works the same way.</p><div class="actions"><a class="badge brand-b" href="{{ site.github_org }}/sequeless-filter">sequeless-filter</a><a class="badge brand-b" href="{{ site.github_org }}/sequeless-query">sequeless-query</a><a class="badge brand-b" href="{{ site.github_org }}/sequeless-knowledge">sequeless-knowledge</a></div></div><pre>status is 'shipped'
+  and lineItems.qty &gt; 5
+
+status is in ['open', 'pending']
+  and (region is 'us' or region is 'eu')</pre></section>
+<section class="c-step"><div class="c-num">3</div><div><h2>Change and react</h2><p>Commands are validated and stored. Guards and automation run on what changed.</p><div class="actions"><a class="badge brand-b" href="{{ site.github_org }}/sequeless-store">sequeless-store</a><a class="badge brand-b" href="{{ site.github_org }}/sequeless-automation">sequeless-automation</a><a class="badge brand-b" href="{{ site.github_org }}/sequeless-expression">sequeless-expression</a></div></div><pre># a guard on a state transition
+self.owner == principal</pre></section>
+<section class="c-step"><div></div><div><h2>Try it</h2><p>The prototype application puts the modules together.</p><div class="actions"><a class="btn primary" href="{{ site.github_org }}/sequeless-prototype">Run the prototype</a><a class="btn" href="{{ site.github_org }}">All repositories</a></div></div></section>
+</div>

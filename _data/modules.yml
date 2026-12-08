@@ -1,0 +1,33 @@
+- name: sequeless-kernel
+  area: Foundation
+  summary: "Identity and value types shared by every module."
+- name: sequeless-ontology
+  area: Foundation
+  summary: "The domain ontology model: OWL and SHACL contracts."
+- name: sequeless-expression
+  area: Foundation
+  summary: "Sandboxed expressions for guards, values and templates."
+- name: sequeless-filter
+  area: Read
+  summary: "A text query language that parses to a filter tree."
+- name: sequeless-query
+  area: Read
+  summary: "Browse, Read and index preparation."
+- name: sequeless-knowledge
+  area: Read
+  summary: "Read-only deduction over Sequeless data."
+- name: sequeless-store
+  area: Write
+  summary: "Object state, outbox, validation and the Postgres adapter."
+- name: sequeless-automation
+  area: Write
+  summary: "Triggers, timers and the actions a transition runs."
+- name: sequeless-build
+  area: Tooling
+  summary: "Parent POM, BOM, workflows and Renovate preset."
+- name: sequeless-template
+  area: Tooling
+  summary: "The starting point for a new Sequeless repo."
+- name: sequeless-prototype
+  area: Application
+  summary: "The REST API and UI that put the modules together."
