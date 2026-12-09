@@ -64,3 +64,14 @@ header.top nav{gap:20px;white-space:nowrap}header.top nav a.on{color:var(--brand
 .seq text{font:13px Inter,sans-serif;fill:var(--ink-900)}.seq text.h{font-weight:600}.seq .box{fill:var(--brand-100);stroke:var(--brand-600)}.seq .ph{fill:var(--paper-100)}
 
 @media(max-width:360px){header.top nav{gap:7px;font-size:11px}header.top .brand svg{width:22px;height:22px}}
+
+/* Home page: app tour video (See it running). */
+.demo{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(20,22,43,.14)}
+.demo-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--paper-200);border-bottom:1px solid var(--line)}
+.demo-bar span{width:10px;height:10px;border-radius:50%;background:var(--ink-300)}
+.demo-bar em{margin-left:8px;font:12px var(--mono);font-style:normal;color:var(--ink-500)}
+.demo video{display:block;width:100%;height:auto;background:#14162b}
+.demo figcaption{padding:10px 14px;font-size:13px;color:var(--ink-500);background:#fff}
+.demo-sec{padding:48px 0 8px}
+.demo-sec h2{margin-bottom:10px}
+.demo-sec .sub{margin-bottom:24px;color:var(--ink-700);max-width:640px}
