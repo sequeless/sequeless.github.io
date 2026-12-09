@@ -5,10 +5,15 @@ layout: default
 <section class="a-hero">
 <div>
 <h1>Knowledge that does the work</h1>
+<p class="lead">Give your AI agents a model of your business they can read and query, with your data rules checked when they add or change records. <a href="{{ '/why-ontologies-for-ai/' | relative_url }}">See how</a>.</p>
 <p>{{ site.description }}</p>
+<p class="muted terms">An <b>ontology</b> is a written model of your business: its kinds of things, their properties and their rules.</p>
 <div class="actions"><a class="btn primary" href="{{ site.github_org }}/sequeless-prototype">Run the prototype</a><a class="btn" href="{{ '/how-it-works/' | relative_url }}">How it works</a></div>
 </div>
-<svg viewBox="0 0 300 348" role="img" aria-label="A triple: subject, predicate, object"><path d="M240 50H110a60 60 0 0 0 0 120h60a60 60 0 0 1 0 120H60" fill="none" style="stroke:var(--mark)" stroke-width="14" stroke-linecap="round"/><circle cx="240" cy="50" r="30" style="fill:var(--mark);stroke:var(--ink-900)" stroke-width="3"/><text x="240" y="100" text-anchor="middle" style="fill:var(--ink-500);font:500 13px var(--mono)">subject</text><circle cx="140" cy="170" r="30" style="fill:var(--paper-0);stroke:var(--ink-900)" stroke-width="3"/><text x="140" y="220" text-anchor="middle" style="fill:var(--ink-500);font:500 13px var(--mono)">predicate</text><circle cx="60" cy="290" r="30" style="fill:var(--mark);stroke:var(--ink-900)" stroke-width="3"/><text x="60" y="340" text-anchor="middle" style="fill:var(--ink-500);font:500 13px var(--mono)">object</text></svg>
+<figure class="triple">
+<svg viewBox="0 0 320 250" role="img" aria-label="A triple: ex:Order42, ex:total, 129.00"><path d="M150 56v132m-9-12 9 12 9-12" fill="none" style="stroke:var(--mark)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="10" width="180" height="46" rx="23" style="fill:var(--mark);stroke:var(--ink-900)" stroke-width="3"/><text x="150" y="38" text-anchor="middle" style="fill:var(--ink-900);font:500 15px var(--mono)">ex:Order42</text><text x="252" y="38" style="fill:var(--ink-500);font:500 11px var(--mono)">subject</text><rect x="95" y="100" width="110" height="34" rx="6" style="fill:var(--paper-50)"/><text x="150" y="122" text-anchor="middle" style="fill:var(--ink-900);font:500 15px var(--mono)">ex:total</text><text x="252" y="122" style="fill:var(--ink-500);font:500 11px var(--mono)">predicate</text><rect x="60" y="194" width="180" height="46" rx="23" style="fill:var(--paper-0);stroke:var(--ink-900)" stroke-width="3"/><text x="150" y="222" text-anchor="middle" style="fill:var(--ink-900);font:500 15px var(--mono)">129.00</text><text x="252" y="222" style="fill:var(--ink-500);font:500 11px var(--mono)">object</text></svg>
+<figcaption class="muted">A <b>triple</b> is one fact in three parts: the thing (subject), what is being said about it (predicate) and the value (object). Here, order 42 has a total of 129.00; <code>ex:</code> is short for the web address that makes each name unique.</figcaption>
+</figure>
 </section>
 <section class="a-sec grid">
 <a class="card" href="{{ '/how-it-works/' | relative_url }}"><h3>New to Sequeless?</h3><p class="muted">See how an ontology becomes a running system.</p></a>
