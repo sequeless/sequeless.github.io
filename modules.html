@@ -1,37 +1,11 @@
 ---
 layout: default
-title: Modules
+title: Modules have moved
 permalink: /modules/
+sitemap: false
 ---
 <div class="wrap page">
-<h1>Modules</h1>
-<p class="muted">{{ site.description }}</p>
-{% assign areas = site.data.modules | map: "area" | uniq %}
-<div class="pills" hidden>
-<button type="button" class="pill on" aria-pressed="true" data-area="All">All</button>
-{% for area in areas %}<button type="button" class="pill" aria-pressed="false" data-area="{{ area }}">{{ area }}</button>
-{% endfor %}</div>
-<div class="table"><table>
-<thead><tr><th class="label">Repository</th><th class="label">Area</th><th class="label">What it does</th></tr></thead>
-<tbody>
-{% for m in site.data.modules %}<tr data-area="{{ m.area }}"><td><a href="{{ site.github_org }}/{{ m.name }}"><b>{{ m.name }}</b></a></td><td><span class="badge{% if m.area == 'Write' %} accent{% elsif m.area == 'Read' %} brand-b{% endif %}">{{ m.area }}</span></td><td>{{ m.summary }}</td></tr>
-{% endfor %}</tbody>
-</table></div>
+<h1>Modules have moved</h1>
+<p>The module list is now on the <a href="{{ '/docs/' | relative_url }}">Docs page</a>.</p>
 </div>
-<script>
-(() => {
-  const pills = document.querySelector('.pills');
-  const body = document.querySelector('tbody');
-  const rows = [...body.rows];
-  pills.hidden = false;
-  pills.addEventListener('click', e => {
-    const area = e.target.dataset.area;
-    if (!area) return;
-    for (const pill of pills.children) {
-      pill.classList.toggle('on', pill === e.target);
-      pill.setAttribute('aria-pressed', pill === e.target);
-    }
-    body.replaceChildren(...rows.filter(row => area === 'All' || row.dataset.area === area));
-  });
-})();
-</script>
+<script>location.replace("{{ '/docs/' | relative_url }}");</script>

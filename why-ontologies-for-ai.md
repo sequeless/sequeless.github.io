@@ -134,7 +134,7 @@ A **graph database** stores things and the links between them, and lets you quer
 
 ### Can I connect it to an LLM?
 
-Not out of the box. There is no MCP server (MCP, the Model Context Protocol, is a common way to plug tools into AI assistants), no function-calling definitions and no chat feature. There is a REST API (ordinary web requests) with an OpenAPI description (a machine-readable list of those requests), so you can write your own tools that call it.
+Not out of the box. There is no MCP server (MCP, the Model Context Protocol, is a common way to plug tools into AI assistants), no function-calling definitions and no chat feature. There is a REST API (ordinary web requests) with an OpenAPI description (a machine-readable list of those requests), so you can write your own tools that call it. The [APIs page]({{ '/apis/' | relative_url }}) compares that description with Hydra, which lets a client discover the API while it runs. A thin MCP server over Hydra is on the roadmap.
 
 If you do, give the agent only the requests it needs, and use test data.
 

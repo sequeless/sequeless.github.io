@@ -41,6 +41,7 @@ th{background:var(--paper-100);padding-top:8px;padding-bottom:8px}tr:last-child 
 .pills{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
 .pill{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper-0);font:500 13px Inter,sans-serif;color:var(--ink-900);cursor:pointer}
 .pill.on{border-color:var(--brand-600);background:var(--brand-100);color:var(--brand-700);font-weight:600}
+.card h3{margin:6px 0 4px}
 /* how it works */
 .c-head{text-align:center;padding:56px 20px 32px}.c-head h1{font-size:clamp(30px,4.5vw,44px);margin-bottom:12px}
 .c-step{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line)}
