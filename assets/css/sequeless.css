@@ -26,6 +26,7 @@ header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;ali
 header.top nav{display:flex}header.top nav a{color:var(--ink-700);text-decoration:none;font-weight:500}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .grid h3{font-size:15px;margin:8px 0 4px}
+.stack{display:grid;gap:12px}
 /* home */
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .hero{background:var(--ink-900);color:#fff;text-align:center;padding:40px 0 64px}

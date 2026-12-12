@@ -4,6 +4,8 @@ This repository holds the Jekyll site for [sequeless.org](https://sequeless.org)
 
 The pages share the layouts in [`_layouts/`](_layouts) and one stylesheet, [`assets/css/sequeless.css`](assets/css/sequeless.css). The Docs page lists the repositories in [`_data/modules.yml`](_data/modules.yml).
 
+The Vocabulary page, at `/ns/meta/`, is the namespace document of `sq:`. It lists the terms in [`_data/vocabulary.yml`](_data/vocabulary.yml).
+
 ## Status
 
 GitHub Pages serves the `main` branch at [sequeless.org](https://sequeless.org). The site has no versioned releases. Each push to `main` rebuilds the live site.
