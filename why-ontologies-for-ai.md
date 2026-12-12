@@ -118,7 +118,7 @@ region is 'EU' and state is 'Paid' and placedOn is less than '2026-12-01'
 
 ### Do I need to know OWL or RDF?
 
-To use data through the API, no: requests and answers are ordinary JSON. To define your types and rules, you need to write some OWL and SHACL, or have someone who can. **RDF** is the standard underneath both. It writes facts as three-part statements.
+To use data through the API, no: requests and answers are ordinary JSON. To define your types and rules, you need to write some OWL and SHACL, or have someone who can. **RDF** is the standard underneath both. It writes facts as three-part statements. [Part 3 of the course](https://sequeless.org/learn/#part-3) teaches RDF from the beginning.
 
 ### How is this different from a semantic layer?
 
