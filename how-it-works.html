@@ -7,6 +7,10 @@ permalink: /how-it-works/
 <section class="c-head"><h1>From ontology to running system</h1><p class="muted">{{ site.description }}</p></section>
 <section class="c-step"><div class="c-num">1</div><div><h2>Describe your objects</h2><p>Write the types and their rules. This is the only place they are defined.</p><div class="actions"><a class="badge brand-b" href="{{ site.github_org }}/sequeless-ontology">sequeless-ontology</a><a class="badge brand-b" href="{{ site.github_org }}/sequeless-kernel">sequeless-kernel</a></div></div><pre>ex:Order a owl:Class .
 
+ex:total a owl:DatatypeProperty ;
+  rdfs:domain ex:Order ;
+  rdfs:range xsd:decimal .
+
 ex:OrderShape a sh:NodeShape ;
   sh:targetClass ex:Order ;
   sh:property [
