@@ -77,3 +77,5 @@ header.top nav{gap:20px;white-space:nowrap}header.top nav a.on{color:var(--brand
 .demo-sec{padding:48px 0 8px}
 .demo-sec h2{margin-bottom:10px}
 .demo-sec .sub{margin-bottom:24px;color:var(--ink-700);max-width:640px}
+
+.site-foot{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--ink-500);font-size:13px}
